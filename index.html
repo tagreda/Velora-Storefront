@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Velora | Gift Boutique</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="intro-active">
+  <div class="velora-splash" id="veloraSplash" role="status" aria-label="Welcome to Velora">
+    <div class="splash-inner">
+      <img class="splash-logo" src="assets/velora-logo.png" alt="Velora — The Art of Giving">
+    </div>
+  </div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Velora الرئيسية">
+      <span class="brand-mark">V</span>
+      <span><b>VELORA</b><small>GIFT BOUTIQUE</small></span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="#catalog">الكتالوج</a><a href="#about">عن Velora</a>
+    </nav>
+    <div class="header-actions">
+      <label class="header-search"><input id="headerSearch" type="search" placeholder="ابحث عن منتج..."><span>⌕</span></label>
+      <button class="icon-btn wishlist-open" id="wishlistOpen" aria-label="المفضلة">♡ <span id="wishlistCount">0</span></button>
+      <button class="icon-btn" id="cartOpen" aria-label="السلة">السلة <span id="cartCount">0</span></button>
+      <button class="menu-btn" id="menuOpen" aria-label="القائمة">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">A LITTLE LUXURY, A LOT OF LOVE</span>
+        <h1>هدية تحكي حكاية<br><em>وتصنع ذكرى</em></h1>
+        <p>كل هدية تحمل معنى، وفي Velora نهتم بتحويلها إلى لحظة لا تُنسى.</p>
+        <a class="primary-btn" href="#catalog">استكشف المجموعة <span>←</span></a>
+      </div>
+      <div class="hero-art">
+        <div class="hero-orbit"></div>
+        <div class="hero-card">
+          <span class="hero-spark">✦</span>
+          <div class="hero-ribbon"></div>
+          <div class="hero-box"><span>V</span></div>
+          <div class="hero-caption">Made with love</div>
+        </div>
+        <span class="floating-note">The art of gifting</span>
+      </div>
+    </section>
+
+    <section class="shop-categories" aria-label="تسوق حسب القسم">
+      <div class="section-heading category-heading"><div><span class="eyebrow">DISCOVER VELORA</span><h2>تسوّق حسب المجموعة</h2></div><p>اختيارات لكل مناسبة ولحظة مميزة</p></div>
+      <div class="category-showcase" id="categoryShowcase">
+        <button class="category-feature" data-category="بوكيهات شوكولاتة"><span class="category-feature-art art-bouquet">✿</span><span><b>بوكيهات الشوكولاتة</b><small>تفاصيل تُهدى وتُحكى</small></span></button>
+        <button class="category-feature" data-category="بوكسات شوكولاتة"><span class="category-feature-art art-box">▧</span><span><b>بوكسات فاخرة</b><small>لحظات بطعم مختلف</small></span></button>
+        <button class="category-feature" data-category="قلوب المفاجآت"><span class="category-feature-art art-heart">♡</span><span><b>قلوب المفاجآت</b><small>مفاجآت تستحق الانتظار</small></span></button>
+        <button class="category-feature" data-category="شوكولاتة وهدايا"><span class="category-feature-art art-gift">✧</span><span><b>الشوكولاتة والهدايا</b><small>هدية بتفاصيلك الخاصة</small></span></button>
+      </div>
+    </section>
+
+    <section class="intro-strip" id="about"><span>VELORA</span><p>تفاصيل صغيرة.. تصنع فرحة كبيرة.</p><span>✦</span></section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="section-heading">
+        <div><span class="eyebrow">FIND YOUR PERFECT GIFT</span><h2>اكتشف المجموعة المناسبة</h2></div>
+        <p id="productTotal">منتجات مختارة بعناية</p>
+      </div>
+      <div class="catalog-layout">
+        <aside class="catalog-sidebar">
+          <h3>تصفية المنتجات</h3>
+          <label>أقل سعر<input id="minPrice" type="number" min="0" placeholder="0"></label>
+          <label>أعلى سعر<input id="maxPrice" type="number" min="0" placeholder="بدون حد"></label>
+          <button class="primary-btn filter-btn" id="applyFilters">تطبيق التصفية</button>
+          <button class="clear-filter" id="clearFilters">مسح التصفية</button>
+          <h3>الأقسام</h3><div class="category-list" id="categoryList"></div>
+        </aside>
+        <div class="catalog-main">
+          <div class="catalog-tools">
+            <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث عن منتج بالاسم أو الكود..."></label>
+            <select id="sortSelect" aria-label="ترتيب المنتجات">
+              <option value="featured">الترتيب الافتراضي</option><option value="low">السعر: من الأقل للأعلى</option><option value="high">السعر: من الأعلى للأقل</option><option value="name">الاسم</option>
+            </select>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+          <div class="empty-state hidden" id="emptyState">لا توجد منتجات مطابقة لمعايير البحث الحالية.</div>
+        </div>
+      </div>
+    </section>
+    <section class="service-strip">
+      <div><span>✦</span><b>تغليف يليق بالمناسبة</b><small>عناية بالتفاصيل من البداية</small></div>
+      <div><span>♡</span><b>دعم ومتابعة</b><small>نساعدك قبل وبعد الطلب</small></div>
+      <div><span>◇</span><b>خيارات دفع مرنة</b><small>يتم تأكيدها عند الطلب</small></div>
+      <div><span>⌁</span><b>توصيل للعنوان</b><small>تأكيد المواعيد حسب المنطقة</small></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top"><div class="brand footer-brand"><span class="brand-mark">V</span><span><b>VELORA</b><small>THE ART OF GIVING</small></span></div><p>شوكولاتة وهدايا صُممت لتترك أثرًا لا يُنسى.</p>
+      <form class="newsletter" id="newsletterForm"><label for="newsletterEmail">انضم إلى رسائل Velora</label><div><input id="newsletterEmail" type="email" placeholder="بريدك الإلكتروني" required><button type="submit">اشتراك</button></div></form>
+    </div>
+    <div class="footer-links"><div><b>روابط مهمة</b><a href="#about">عن Velora</a><a href="#catalog">المتجر</a></div><div><b>خدمة العملاء</b><a href="#catalog">الأسئلة الشائعة</a><a href="#about">سياسة الاستبدال والاسترجاع</a></div><div><b>تواصل معنا</b><span>للطلبات والاستفسارات عبر واتساب</span><button class="footer-contact" id="footerContact">تواصل معنا</button></div></div>
+    <small class="copyright">© <span id="year"></span> Velora. All rights reserved.</small>
+  </footer>
+
+  <div class="overlay hidden" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سلة المشتريات">
+    <div class="drawer-head"><h3>سلة المشتريات</h3><button class="close-btn" id="cartClose">×</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-bottom"><div class="total-line"><span>الإجمالي المبدئي</span><b id="cartTotal">0 ج.م</b></div><small>تأكيد السعر والتوافر يتم من خلال الفرع.</small><button class="primary-btn full" id="checkoutBtn">إرسال الطلب عبر واتساب</button></div>
+  </aside>
+
+  <div class="modal hidden" id="wishlistModal"><button class="close-btn modal-close" id="wishlistClose">×</button><h2>قائمة المفضلة</h2><div id="wishlistItems"></div></div>
+  <div class="modal hidden" id="productModal">
+    <button class="close-btn modal-close" id="modalClose">×</button>
+    <div id="modalContent"></div>
+  </div>
+
+  <button class="admin-entry" id="adminOpen" title="إدارة الكتالوج">⚙</button>
+  <section class="admin-panel hidden" id="adminPanel">
+    <div class="admin-head"><div><span class="eyebrow">VELORA CONTROL</span><h2>إدارة الكتالوج</h2></div><button class="close-btn" id="adminClose">×</button></div>
+    <div class="admin-tabs"><button class="active" data-tab="productsTab">المنتجات</button><button data-tab="settingsTab">الإعدادات</button><button data-tab="dataTab">نسخة احتياطية</button></div>
+    <div id="productsTab" class="admin-tab">
+      <form id="productForm" class="admin-form">
+        <input type="hidden" id="editId">
+        <div class="form-grid">
+          <label>اسم المنتج<input id="pName" required placeholder="مثال: بوكس شوكولاتة فاخر"></label>
+          <label>كود المنتج<input id="pCode" required placeholder="VL-001"></label>
+          <label>القسم<input id="pCategory" required placeholder="بوكسات شوكولاتة"></label>
+          <label>السعر بالجنيه<input id="pPrice" type="number" min="0" required></label>
+          <label class="wide">رابط صورة المنتج<input id="pImage" type="url" placeholder="https://..."></label>
+          <label class="wide">وصف المنتج<textarea id="pDescription" rows="3" placeholder="تفاصيل مختصرة عن المنتج"></textarea></label>
+          <label class="check-label"><input id="pFeatured" type="checkbox"> منتج مميز</label>
+        </div>
+        <div class="form-actions"><button class="primary-btn" type="submit" id="saveProduct">حفظ المنتج</button><button class="secondary-btn" type="button" id="resetForm">تفريغ الحقول</button></div>
+      </form>
+      <div class="admin-list" id="adminProductList"></div>
+    </div>
+    <div id="settingsTab" class="admin-tab hidden">
+      <form id="settingsForm" class="admin-form">
+        <label>رقم واتساب استقبال الطلبات (بصيغة دولية بدون + أو مسافات)<input id="whatsappNumber" placeholder="201xxxxxxxxx" required></label>
+        <label>اسم الفرع / ملاحظة للعميل<input id="branchNote" placeholder="مثال: فرع طنطا"></label>
+        <button class="primary-btn" type="submit">حفظ الإعدادات</button>
+      </form>
+      <p class="admin-hint">رقم واتساب لا يظهر للعملاء كرقم قابل للتعديل؛ يستخدم فقط لتوجيه الطلبات.</p>
+    </div>
+    <div id="dataTab" class="admin-tab hidden">
+      <p>البيانات محفوظة في هذا المتصفح. يُنصح بحفظ نسخة احتياطية بعد كل تحديث، ويمكن استيرادها عند فتح الكتالوج من جهاز آخر.</p>
+      <div class="backup-actions"><button class="secondary-btn" id="exportData">تصدير نسخة JSON</button><label class="secondary-btn file-label">استيراد نسخة JSON<input type="file" id="importData" accept="application/json"></label></div>
+      <p class="admin-hint">مهم: لوحة الإدارة في هذه النسخة تحفظ التعديلات محليًا في نفس المتصفح. لن تظهر التعديلات تلقائيًا لكل الزوار. للمزامنة العامة نحتاج ربط قاعدة بيانات ولوحة دخول آمنة.</p>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+  <script>
+    (() => {
+      const splash = document.getElementById('veloraSplash');
+      if (!splash) return;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.setTimeout(() => {
+        splash.classList.add('splash-exit');
+        document.body.classList.remove('intro-active');
+        window.setTimeout(() => splash.remove(), reducedMotion ? 50 : 850);
+      }, reducedMotion ? 1600 : 3600);
+    })();
+  </script>
+</body>
+</html>
