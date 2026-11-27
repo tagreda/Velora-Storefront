@@ -1,0 +1,10 @@
+{
+  "products": [
+    {"id":"p1","name":"بوكيه شوكولاتة كلاسيك","code":"VE-001","category":"بوكيهات شوكولاتة","price":850,"salePrice":0,"description":"بوكيه أنيق من الشوكولاتة بتنسيق هدايا مميز. يمكن تعديل التفاصيل حسب المتاح.","image":"","gallery":[],"available":true,"featured":true,"bestSeller":false,"newArrival":false},
+    {"id":"p2","name":"بوكس شوكولاتة فاخر","code":"VE-002","category":"بوكسات شوكولاتة","price":650,"salePrice":0,"description":"تشكيلة شوكولاتة داخل بوكس أنيق مناسب للمناسبات والهدايا.","image":"","gallery":[],"available":true,"featured":true,"bestSeller":true,"newArrival":false},
+    {"id":"p3","name":"قلب المفاجآت","code":"VE-003","category":"قلوب المفاجآت","price":1100,"salePrice":0,"description":"قلب شوكولاتة مجوف بداخله مفاجأة صغيرة. تفاصيل المحتوى حسب الاختيار.","image":"","gallery":[],"available":true,"featured":true,"bestSeller":false,"newArrival":true},
+    {"id":"p4","name":"بوكس هدية وإكسسوار","code":"VE-004","category":"شوكولاتة وهدايا","price":900,"salePrice":0,"description":"تجميعة هدايا تجمع بين الشوكولاتة وإكسسوار بتغليف راقٍ.","image":"","gallery":[],"available":true,"featured":false,"bestSeller":false,"newArrival":false},
+    {"id":"p5","name":"بوكيه ميني","code":"VE-005","category":"بوكيهات شوكولاتة","price":600,"salePrice":0,"description":"اختيار لطيف بحجم صغير وتفاصيل بسيطة وأنيقة.","image":"","gallery":[],"available":true,"featured":false,"bestSeller":false,"newArrival":true},
+    {"id":"p6","name":"بوكس المناسبات","code":"VE-006","category":"بوكسات شوكولاتة","price":1250,"salePrice":0,"description":"بوكس بتنسيق مميز للمناسبات الخاصة واللحظات المهمة.","image":"","gallery":[],"available":true,"featured":false,"bestSeller":true,"newArrival":false}
+  ]
+}

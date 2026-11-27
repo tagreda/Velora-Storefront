@@ -1,0 +1,59 @@
+# إعداد Decap CMS — مربوط بمستودع Velora على GitHub.
+backend:
+  name: github
+  repo: tagreda/Velora-Storefront
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+media_folder: "assets/uploads"
+public_folder: "assets/uploads"
+locale: "ar"
+
+publish_mode: simple
+
+collections:
+  - name: "catalog"
+    label: "كتالوج المنتجات"
+    files:
+      - name: "products"
+        label: "المنتجات"
+        file: "data/products.json"
+        fields:
+          - label: "قائمة المنتجات"
+            name: "products"
+            widget: "list"
+            summary: "{{fields.name}} — {{fields.price}} ج.م"
+            fields:
+              - { label: "معرّف داخلي", name: "id", widget: "string", hint: "اتركه كما هو عند تعديل منتج موجود." }
+              - { label: "اسم المنتج", name: "name", widget: "string" }
+              - { label: "كود المنتج", name: "code", widget: "string" }
+              - { label: "القسم", name: "category", widget: "string" }
+              - { label: "السعر بالجنيه", name: "price", widget: "number", value_type: "int", min: 0 }
+              - { label: "سعر العرض (0 بدون عرض)", name: "salePrice", widget: "number", value_type: "int", min: 0, required: false, default: 0 }
+              - { label: "الوصف", name: "description", widget: "text", required: false }
+              - { label: "الصورة الرئيسية", name: "image", widget: "image", required: false }
+              - label: "صور إضافية"
+                name: "gallery"
+                widget: "list"
+                required: false
+                field: { label: "صورة", name: "image", widget: "image" }
+              - { label: "متاح للطلب", name: "available", widget: "boolean", default: true }
+              - { label: "منتج مميز", name: "featured", widget: "boolean", default: false }
+              - { label: "الأكثر مبيعًا", name: "bestSeller", widget: "boolean", default: false }
+              - { label: "وصل حديثًا", name: "newArrival", widget: "boolean", default: false }
+      - name: "settings"
+        label: "إعدادات المتجر"
+        file: "data/settings.json"
+        fields:
+          - { label: "اسم المتجر", name: "storeName", widget: "string", default: "Velora" }
+          - { label: "رقم واتساب دولي بدون +", name: "whatsapp", widget: "string", hint: "مثال مصر: 2010XXXXXXXX" }
+          - { label: "هاتف التواصل", name: "contactPhone", widget: "string", required: false }
+          - { label: "رابط إنستجرام", name: "instagram", widget: "string", required: false }
+          - { label: "رابط فيسبوك", name: "facebook", widget: "string", required: false }
+          - { label: "رسوم التوصيل بالجنيه", name: "deliveryFee", widget: "number", value_type: "int", min: 0, default: 0 }
+          - { label: "حد التوصيل المجاني بالجنيه (0 لتعطيله)", name: "freeDeliveryThreshold", widget: "number", value_type: "int", min: 0, default: 0 }
+          - { label: "العملة", name: "currency", widget: "string", default: "ج.م" }
+          - { label: "شريط الإعلان", name: "announcement", widget: "string", required: false }
+          - { label: "مواعيد العمل", name: "openingHours", widget: "string", required: false }
+          - { label: "ملاحظة الفرع", name: "branch", widget: "string", required: false }

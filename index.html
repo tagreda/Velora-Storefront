@@ -90,7 +90,7 @@
     <section class="service-strip">
       <div><span>✦</span><b>تغليف يليق بالمناسبة</b><small>عناية بالتفاصيل من البداية</small></div>
       <div><span>♡</span><b>دعم ومتابعة</b><small>نساعدك قبل وبعد الطلب</small></div>
-      <div><span>◇</span><b>خيارات دفع مرنة</b><small>يتم تأكيدها عند الطلب</small></div>
+      <div><span>◇</span><b>الدفع حسب الاتفاق</b><small>يتم الاتفاق على وسيلة الدفع عبر واتساب</small></div>
       <div><span>⌁</span><b>توصيل للعنوان</b><small>تأكيد المواعيد حسب المنطقة</small></div>
     </section>
   </main>
@@ -116,42 +116,25 @@
     <div id="modalContent"></div>
   </div>
 
-  <button class="admin-entry" id="adminOpen" title="إدارة الكتالوج">⚙</button>
-  <section class="admin-panel hidden" id="adminPanel">
-    <div class="admin-head"><div><span class="eyebrow">VELORA CONTROL</span><h2>إدارة الكتالوج</h2></div><button class="close-btn" id="adminClose">×</button></div>
-    <div class="admin-tabs"><button class="active" data-tab="productsTab">المنتجات</button><button data-tab="settingsTab">الإعدادات</button><button data-tab="dataTab">نسخة احتياطية</button></div>
-    <div id="productsTab" class="admin-tab">
-      <form id="productForm" class="admin-form">
-        <input type="hidden" id="editId">
-        <div class="form-grid">
-          <label>اسم المنتج<input id="pName" required placeholder="مثال: بوكس شوكولاتة فاخر"></label>
-          <label>كود المنتج<input id="pCode" required placeholder="VL-001"></label>
-          <label>القسم<input id="pCategory" required placeholder="بوكسات شوكولاتة"></label>
-          <label>السعر بالجنيه<input id="pPrice" type="number" min="0" required></label>
-          <label class="wide">رابط صورة المنتج<input id="pImage" type="url" placeholder="https://..."></label>
-          <label class="wide">وصف المنتج<textarea id="pDescription" rows="3" placeholder="تفاصيل مختصرة عن المنتج"></textarea></label>
-          <label class="check-label"><input id="pFeatured" type="checkbox"> منتج مميز</label>
-        </div>
-        <div class="form-actions"><button class="primary-btn" type="submit" id="saveProduct">حفظ المنتج</button><button class="secondary-btn" type="button" id="resetForm">تفريغ الحقول</button></div>
-      </form>
-      <div class="admin-list" id="adminProductList"></div>
-    </div>
-    <div id="settingsTab" class="admin-tab hidden">
-      <form id="settingsForm" class="admin-form">
-        <label>رقم واتساب استقبال الطلبات (بصيغة دولية بدون + أو مسافات)<input id="whatsappNumber" placeholder="201xxxxxxxxx" required></label>
-        <label>اسم الفرع / ملاحظة للعميل<input id="branchNote" placeholder="مثال: فرع طنطا"></label>
-        <button class="primary-btn" type="submit">حفظ الإعدادات</button>
-      </form>
-      <p class="admin-hint">رقم واتساب لا يظهر للعملاء كرقم قابل للتعديل؛ يستخدم فقط لتوجيه الطلبات.</p>
-    </div>
-    <div id="dataTab" class="admin-tab hidden">
-      <p>البيانات محفوظة في هذا المتصفح. يُنصح بحفظ نسخة احتياطية بعد كل تحديث، ويمكن استيرادها عند فتح الكتالوج من جهاز آخر.</p>
-      <div class="backup-actions"><button class="secondary-btn" id="exportData">تصدير نسخة JSON</button><label class="secondary-btn file-label">استيراد نسخة JSON<input type="file" id="importData" accept="application/json"></label></div>
-      <p class="admin-hint">مهم: لوحة الإدارة في هذه النسخة تحفظ التعديلات محليًا في نفس المتصفح. لن تظهر التعديلات تلقائيًا لكل الزوار. للمزامنة العامة نحتاج ربط قاعدة بيانات ولوحة دخول آمنة.</p>
-    </div>
-  </section>
+  <a class="admin-entry" href="admin/" title="إدارة المتجر" aria-label="إدارة المتجر">⚙</a>
 
-  <div class="toast" id="toast"></div>
+  <section class="modal checkout-modal hidden" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <button class="close-btn modal-close" id="checkoutClose" type="button" aria-label="إغلاق">×</button>
+    <h2 id="checkoutTitle">بيانات التوصيل</h2>
+    <p class="checkout-intro">أدخل بياناتك لإرسال تفاصيل الطلب إلى واتساب. الطلب يظل قيد التأكيد حتى يراجعه المتجر.</p>
+    <form id="checkoutForm" class="checkout-form">
+      <label>الاسم بالكامل<input id="customerName" name="name" autocomplete="name" required maxlength="100"></label>
+      <label>رقم واتساب<input id="customerPhone" name="phone" type="tel" autocomplete="tel" required inputmode="tel" placeholder="01xxxxxxxxx"></label>
+      <label>المحافظة<input id="customerGovernorate" name="governorate" required maxlength="80"></label>
+      <label>المدينة / المنطقة<input id="customerCity" name="city" required maxlength="100"></label>
+      <label class="wide">العنوان بالتفصيل<textarea id="customerAddress" name="address" rows="3" required maxlength="500"></textarea></label>
+      <label class="wide">ملاحظات إضافية (اختياري)<textarea id="customerNotes" name="notes" rows="2" maxlength="500"></textarea></label>
+      <div class="checkout-total wide" id="checkoutSummary"></div>
+      <p class="checkout-disclaimer wide">لن يتم تحصيل أي مدفوعات إلكترونية. سيتم فتح واتساب برسالة جاهزة، ولا يُعد ذلك تأكيدًا للطلب.</p>
+      <button class="primary-btn full wide" type="submit">إتمام الطلب عبر واتساب</button>
+    </form>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
   <script>
     (() => {
