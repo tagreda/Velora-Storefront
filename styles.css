@@ -37,3 +37,17 @@ body.intro-active{overflow:hidden}
 .admin-entry{display:grid;place-items:center;text-decoration:none;color:var(--gold);}
 .admin-entry:hover{color:var(--deep)}
 te-columns:1fr}}
+.hero-logo-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.hero-main-logo {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  object-fit: contain;
+}
