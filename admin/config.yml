@@ -1,8 +1,9 @@
 # إعداد Decap CMS — مربوط بمستودع Velora على GitHub.
 backend:
-  name: github
+   name: github
   repo: tagreda/Velora-Storefront
   branch: main
+  site_domain: velora-storefront.netlify.app
   base_url: https://api.netlify.com
   auth_endpoint: auth
 
